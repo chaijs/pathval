@@ -161,9 +161,17 @@ function internalSetPathValue(obj, val, parsed) {
       propName = typeof part.p === 'undefined' ? part.i : part.p;
       // Now we set the property with the name held by 'propName' on object with the desired val
       tempObj[propName] = val;
-    } else if (typeof part.p !== 'undefined' && tempObj[part.p]) {
+    } else if (
+      typeof part.p !== 'undefined' &&
+      Object.hasOwn(tempObj, part.p) &&
+      tempObj[part.p]
+    ) {
       tempObj = tempObj[part.p];
-    } else if (typeof part.i !== 'undefined' && tempObj[part.i]) {
+    } else if (
+      typeof part.i !== 'undefined' &&
+      Object.hasOwn(tempObj, part.i) &&
+      tempObj[part.i]
+    ) {
       tempObj = tempObj[part.i];
     } else {
       // If the obj doesn't have the property we create one with that name to define it
