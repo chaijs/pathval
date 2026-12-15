@@ -20,7 +20,7 @@
     "url": "git+ssh://git@github.com/chaijs/pathval.git"
   },
   "scripts": {
-    "lint": "eslint --ignore-path .gitignore .",
+    "lint": "eslint .",
     "lint:fix": "npm run lint -- --fix",
     "pretest": "npm run lint",
     "test": "npm run test:node && npm run test:browser",
@@ -28,31 +28,14 @@
     "test:node": "mocha",
     "prepare": "husky"
   },
-  "eslintConfig": {
-    "extends": [
-      "strict/es6"
-    ],
-    "parserOptions": {
-      "sourceType": "module"
-    },
-    "env": {
-      "es6": true
-    },
-    "globals": {
-      "HTMLElement": false
-    },
-    "rules": {
-      "complexity": 0,
-      "max-statements": 0
-    }
-  },
   "devDependencies": {
-    "@web/test-runner": "^0.17.0",
-    "eslint": "^7.13.0",
+    "@eslint/js": "^9.39.5",
+    "@web/test-runner": "^1.0.1",
+    "eslint": "^9.39.5",
     "eslint-config-strict": "^14.0.1",
     "eslint-plugin-filenames": "^1.3.2",
     "husky": "^9.1.7",
-    "mocha": "^8.2.1",
+    "mocha": "^12.0.3",
     "simple-assert": "^2.0.0",
     "validate-commit-msg": "^2.14.0"
   },

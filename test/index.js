@@ -223,23 +223,23 @@ describe('setPathValue', () => {
 
     it('exclude constructor', () => {
       const obj = {};
-      assert(typeof obj.constructor === 'function'); // eslint-disable-line
+      assert(typeof obj.constructor === 'function');
       pathval.setPathValue(obj, 'constructor', null);
-      assert(typeof obj.constructor === 'function'); // eslint-disable-line
+      assert(typeof obj.constructor === 'function');
     });
 
     it('exclude __proto__', () => {
       const obj = {};
-      assert(typeof polluted === 'undefined'); // eslint-disable-line
+      assert(typeof polluted === 'undefined');
       pathval.setPathValue(obj, '__proto__.polluted', true);
-      assert(typeof polluted === 'undefined'); // eslint-disable-line
+      assert(typeof polluted === 'undefined');
     });
 
     it('exclude prototype', () => {
       const obj = {};
-      assert(typeof obj.prototype === 'undefined'); // eslint-disable-line
+      assert(typeof obj.prototype === 'undefined');
       pathval.setPathValue(obj, 'prototype', true);
-      assert(typeof obj.prototype === 'undefined'); // eslint-disable-line
+      assert(typeof obj.prototype === 'undefined');
     });
 
   });
