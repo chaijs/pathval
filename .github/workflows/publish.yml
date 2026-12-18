@@ -33,4 +33,4 @@ jobs:
       - run: npm version ${TAG_NAME} --git-tag-version=false
         env:
           TAG_NAME: ${{ github.ref_name }}
-      - run: npm publish --provenance --access public
+      - run: npm stage publish --provenance --access public
