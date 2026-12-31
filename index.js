@@ -116,7 +116,7 @@ function internalGetPathValue(obj, parsed, pathDepth) {
 
   for (let i = 0; i < pathDepth; i++) {
     const part = parsed[i];
-    if (temporaryValue !== null && typeof temporaryValue !== 'undefined') {
+    if (temporaryValue !== null && temporaryValue !== undefined) {
       if (typeof part.p === 'undefined') {
         temporaryValue = temporaryValue[part.i];
       } else {
