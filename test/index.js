@@ -72,6 +72,30 @@ describe('getPathInfo', () => {
     assert(info.exists === false);
   });
 
+  it('should read the length of an empty string', () => {
+    const info = gpi('', 'length');
+    assert(info.parent === '');
+    assert(info.name === 'length');
+    assert(info.value === 0);
+    assert(info.exists === true);
+  });
+
+  it('should read through a nested empty string', () => {
+    const info = gpi({ text: '' }, 'text.length');
+    assert(info.parent === '');
+    assert(info.name === 'length');
+    assert(info.value === 0);
+    assert(info.exists === true);
+  });
+
+  it('should read through an empty string in an array', () => {
+    const info = gpi({ items: [''] }, 'items[0].length');
+    assert(info.parent === '');
+    assert(info.name === 'length');
+    assert(info.value === 0);
+    assert(info.exists === true);
+  });
+
   it('should handle array index', () => {
     const info = gpi(obj, 'primes[2]');
     assert(info.parent === obj.primes);
@@ -114,6 +138,33 @@ describe('getPathInfo', () => {
 });
 
 describe('getPathValue', () => {
+  it('reads inherited properties of falsy primitives', () => {
+    for (const value of ['', 0, -0, false, NaN, 0n]) {
+      assert(pathval.getPathValue(value, 'valueOf') === value.valueOf);
+      assert(pathval.getPathValue({ value }, 'value.valueOf') === value.valueOf);
+    }
+  });
+
+  it('returns undefined for absent properties of falsy primitives', () => {
+    for (const value of ['', 0, -0, false, NaN, 0n]) {
+      const info = pathval.getPathInfo({ value }, 'value.missing');
+      assert(Object.is(info.parent, value));
+      assert(info.value === undefined);
+      assert(info.exists === false);
+      assert(pathval.getPathValue(value, 'missing') === undefined);
+    }
+  });
+
+  it('preserves terminal falsy values and nullish traversal results', () => {
+    for (const value of ['', 0, -0, false, NaN, 0n, null, undefined]) {
+      assert(Object.is(pathval.getPathValue({ value }, 'value'), value));
+    }
+    for (const value of [null, undefined]) {
+      assert(pathval.getPathValue(value, 'length') === null);
+      assert(pathval.getPathValue({ value }, 'value.length') === null);
+    }
+  });
+
   it('returns the correct value', () => {
     const object = {
       hello: 'universe',
