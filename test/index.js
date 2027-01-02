@@ -56,6 +56,21 @@ describe('getPathInfo', () => {
     },
   };
   const gpi = pathval.getPathInfo;
+  it('reads the value from the same parent returned by a getter', () => {
+    const first = { id: 1 };
+    let reads = 0;
+    const source = {
+      get current() {
+        return ++reads === 1 ? first : {};
+      },
+    };
+    const info = gpi(source, 'current.id');
+    assert(info.parent === first);
+    assert(info.exists === true);
+    assert(info.value === first.id);
+    assert(reads === 1);
+  });
+
   it('should handle simple property', () => {
     const info = gpi(obj, 'dimensions.units');
     assert(info.parent === obj.dimensions);
@@ -132,6 +147,18 @@ describe('getPathInfo', () => {
 });
 
 describe('getPathValue', () => {
+  it('reads an intermediate getter only once before indexing an array', () => {
+    let reads = 0;
+    const source = {
+      get items() {
+        reads++;
+        return [ 'first' ];
+      },
+    };
+    assert(pathval.getPathValue({ source }, 'source.items[0]') === 'first');
+    assert(reads === 1);
+  });
+
   it('reads properties of falsy primitives', () => {
     for (const value of [ '', 0, false, NaN, 0n ]) {
       assert(pathval.getPathValue(value, 'valueOf') === value.valueOf);

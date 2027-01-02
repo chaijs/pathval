@@ -211,17 +211,16 @@ function internalSetPathValue(obj, val, parsed) {
 export function getPathInfo(obj, path) {
   const parsed = parsePath(path);
   const last = parsed[parsed.length - 1];
-  const info = {
-    parent:
-      parsed.length > 1 ?
-        internalGetPathValue(obj, parsed, parsed.length - 1) :
-        obj,
-    name: last.p || last.i,
-    value: internalGetPathValue(obj, parsed),
+  const parent = parsed.length > 1 ?
+    internalGetPathValue(obj, parsed, parsed.length - 1) :
+    obj;
+  const name = last.p || last.i;
+  return {
+    parent,
+    name,
+    value: parent === null || parent === undefined ? null : parent[name],
+    exists: hasProperty(parent, name),
   };
-  info.exists = hasProperty(info.parent, info.name);
-
-  return info;
 }
 
 /**
