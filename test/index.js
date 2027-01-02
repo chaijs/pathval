@@ -147,16 +147,26 @@ describe('getPathInfo', () => {
 });
 
 describe('getPathValue', () => {
-  it('reads an intermediate getter only once before indexing an array', () => {
-    let reads = 0;
+  it('reads each segment of the path once', () => {
+    const reads = { a: 0, b: 0, c: 0 };
     const source = {
-      get items() {
-        reads++;
-        return [ 'first' ];
+      get a() {
+        reads.a++;
+        return {
+          get b() {
+            reads.b++;
+            return {
+              get c() {
+                reads.c++;
+                return 'value';
+              },
+            };
+          },
+        };
       },
     };
-    assert(pathval.getPathValue({ source }, 'source.items[0]') === 'first');
-    assert(reads === 1);
+    assert(pathval.getPathValue(source, 'a.b.c') === 'value');
+    assert(reads.a === 1 && reads.b === 1 && reads.c === 1);
   });
 
   it('reads properties of falsy primitives', () => {
